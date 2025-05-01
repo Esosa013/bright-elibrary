@@ -115,7 +115,6 @@ export const authOptions: NextAuthOptions = {
     signOut: '/',
   },
   secret: process.env.NEXTAUTH_SECRET,
-  // Add debug mode during development to help troubleshoot
   debug: process.env.NODE_ENV === 'development',
 };
 
