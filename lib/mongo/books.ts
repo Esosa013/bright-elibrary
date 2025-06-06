@@ -27,6 +27,29 @@ export async function getAllBooks(): Promise<Book[]> {
   return books.find({}).toArray();
 }
 
+export async function updateBook(_id: string, updateData: Partial<Book>) {
+  try {
+    const client = await clientPromise;
+    const db = client.db("auth"); // Adjust database name if different
+    const books = db.collection<Book>("books"); // Adjust collection name if different
+    
+    const result = await books.findOneAndUpdate(
+      { _id: new ObjectId(_id) },
+      { $set: updateData },
+      { returnDocument: 'after' }
+    );
+    
+    if (!result) {
+      return { book: null, error: null };
+    }
+    
+    return { book: result, error: null };
+  } catch (error) {
+    console.error('Error updating book:', error);
+    return { book: null, error: 'Failed to update book' };
+  }
+}
+
 export async function getBookById(id: string): Promise<Book | null> {
   if (!books) await init();
   

@@ -11,4 +11,5 @@ export interface Book {
     subject: string;
     price: number;
     sales: number;
+    role: 'student' | 'admin'
   }

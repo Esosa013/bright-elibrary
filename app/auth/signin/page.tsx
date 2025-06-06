@@ -66,12 +66,13 @@ export default function SignIn() {
         name: userData.name || '',
         coins: userData.coins || 0,
         purchasedBooks: userData.purchasedBooks || [],
+        role: userData.role || 'student'
       });
 
       // Only show toast and navigate if we're coming from a sign-in action, not a refresh
       if (isLoading) {
         successToast({ title: 'Sign In Successful', description: 'You have been logged in!' });
-        router.push(BookRoutes.search);
+        userData.role === 'admin' ? router.push(BookRoutes.admin) : router.push(BookRoutes.search);
         setIsLoading(false);
       }
     } else if (error) {
@@ -117,10 +118,10 @@ export default function SignIn() {
     await handleSignInResponse(res, 'google');
   };
 
-  // If already logged in and user data is loaded, redirect to books page
+  // If already logged in and user data is loaded, redirect to appropriate page
   useEffect(() => {
     if (status === 'authenticated' && user?._id && !isInitialLoad) {
-      router.push(BookRoutes.search);
+      user.role === 'admin' ? router.push(BookRoutes.admin) : router.push(BookRoutes.search);
     }
   }, [status, user, isInitialLoad, router]);
 

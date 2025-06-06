@@ -3,4 +3,5 @@ export enum BookRoutes {
     home = '/',
     library = `my-library`,
     search = '/search',
+    admin = '/admin',
   }

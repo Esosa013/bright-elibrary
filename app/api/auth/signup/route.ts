@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
  
     const hashedPassword = await bcrypt.hash(password, 10); 
  
-    await users.insertOne({ email, password: hashedPassword, name, purchasedBooks, coins }); 
+    await users.insertOne({ email, password: hashedPassword, name, purchasedBooks, coins, role: 'student' }); 
  
     return NextResponse.json({ success: true, message: "User created" }, { status: 201 }); 
   } catch (error) { 

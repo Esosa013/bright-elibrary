@@ -50,6 +50,7 @@ const Nav = () => {
   };
 
   const shouldShowNav = () => pathName !== AuthRoutes.signIn && pathName !== AuthRoutes.signUp;
+  const isAdmin = user?.role === 'admin';
 
   const NavButton = ({ icon: Icon, label, onClick, primary = false }: NavButtonProps) => (
     <button
@@ -71,38 +72,50 @@ const Nav = () => {
     (<nav className="bg-gray-900 border-b border-gray-800 py-3 fixed w-full top-0 z-50 shadow-lg backdrop-blur-sm bg-opacity-90">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <div className="flex items-center space-x-2">
-            <NavButton
-              icon={Book}
-              label="Home"
-              onClick={() => router.push(BookRoutes.home)}
-              primary
-            />
-            <NavButton
-              icon={Search}
-              label="Search"
-              onClick={() => router.push(BookRoutes.search)}
-              primary
-            />
-            <NavButton
-              icon={Library}
-              label="My Library"
-              onClick={() => router.push(BookRoutes.library)}
-            />
+          <div className="flex items-center gap-2">
+                <Book className="h-6 w-6 text-purple-400" />
+                <span className="text-xl font-bold text-purple-400">StudyNest</span>
           </div>
+          {!isAdmin && (
+            <div className="flex items-center space-x-2">
+              <NavButton
+                icon={Book}
+                label="Home"
+                onClick={() => router.push(BookRoutes.home)}
+                primary
+              />
+              <NavButton
+                icon={Search}
+                label="Search"
+                onClick={() => router.push(BookRoutes.search)}
+                primary
+              />
+              <NavButton
+                icon={Library}
+                label="My Library"
+                onClick={() => router.push(BookRoutes.library)}
+              />
+            </div>
+          )}
+
+          {isAdmin && <div />} {/* Empty div to maintain layout spacing for admin */}
 
           <div className="flex items-center space-x-4">
-            <div className="flex items-center gap-2 bg-purple-900/30 rounded-lg px-4 py-2 border border-purple-800/50 shadow-inner">
-              <Coins className="h-5 w-5 text-purple-400" />
-              <span className="text-purple-200 font-medium">{user?.coins ?? 0} Coins</span>
-            </div>
-            
-            <Button
-              onClick={() => setCoin(true)}
-              className="bg-purple-600 hover:bg-purple-700 transition-colors duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
-            >
-              Buy Coins
-            </Button>
+            {!isAdmin && (
+              <>
+                <div className="flex items-center gap-2 bg-purple-900/30 rounded-lg px-4 py-2 border border-purple-800/50 shadow-inner">
+                  <Coins className="h-5 w-5 text-purple-400" />
+                  <span className="text-purple-200 font-medium">{user?.coins ?? 0} Coins</span>
+                </div>
+                
+                <Button
+                  onClick={() => setCoin(true)}
+                  className="bg-purple-600 hover:bg-purple-700 transition-colors duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                >
+                  Buy Coins
+                </Button>
+              </>
+            )}
 
             <Button
               onClick={handleLogout}
@@ -114,11 +127,13 @@ const Nav = () => {
           </div>
         </div>
       </div>
-      <BuyCoinsModal 
-        coin={coin}
-        setcoin={setCoin}
-        userCoins={user?.coins as number}
-      />
+      {!isAdmin && (
+        <BuyCoinsModal 
+          coin={coin}
+          setcoin={setCoin}
+          userCoins={user?.coins as number}
+        />
+      )}
     </nav>
     )}
   </>

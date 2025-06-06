@@ -28,7 +28,7 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Book className="h-6 w-6 text-purple-400" />
-              <span className="text-xl font-bold text-purple-400">ReadingApp</span>
+              <span className="text-xl font-bold text-purple-400">StudyNest</span>
             </div>
             <p className="text-gray-400 text-sm">
               Your digital reading companion. Discover, read, and collect your favorite books.
@@ -73,7 +73,7 @@ const Footer = () => {
         <div className="mt-8 pt-8 border-t border-gray-800">
           <div className="flex flex-col sm:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm">
-              © {currentYear} ReadingApp. All rights reserved.
+              © {currentYear} StudyNest. All rights reserved.
             </p>
             <div className="flex items-center gap-2 text-sm text-gray-400 mt-4 sm:mt-0">
               <span>Made with</span>
